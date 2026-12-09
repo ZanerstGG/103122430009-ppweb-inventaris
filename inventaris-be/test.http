@@ -120,3 +120,112 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "budi@example.com", "password": "salah-total" }
+
+### --- BAB 6: PAGINATION & FILTER ---
+
+### 18. Pagination skip=0 take=10 -> 200, maksimal 10 data
+GET {{baseUrl}}/products?skip=0&take=10
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 19. Stok menipis (lowStock=true) -> 200, hanya stock <= minStock
+GET {{baseUrl}}/products?lowStock=true
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 20. take melebihi batas (101) -> 400
+GET {{baseUrl}}/products?take=101
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### --- DATA CONTOH BAB 6
+
+### S0
+# @name seedCategory
+POST {{baseUrl}}/categories
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Seed Bab 6" }
+
+### S1
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Kopi Sachet", "sku": "SD-01", "price": 2000, "stock": 2, "minStock": 5, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S2
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Gula 1kg", "sku": "SD-02", "price": 15000, "stock": 5, "minStock": 5, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S3
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Minyak Goreng", "sku": "SD-03", "price": 18000, "stock": 0, "minStock": 5, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S4
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Beras 5kg", "sku": "SD-04", "price": 70000, "stock": 8, "minStock": 10, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S5
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Teh Celup", "sku": "SD-05", "price": 6000, "stock": 40, "minStock": 5, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S6
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Mi Instan", "sku": "SD-06", "price": 3500, "stock": 100, "minStock": 10, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S7
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Sabun Mandi", "sku": "SD-07", "price": 4000, "stock": 25, "minStock": 5, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S8
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Pasta Gigi", "sku": "SD-08", "price": 12000, "stock": 15, "minStock": 5, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S9
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Air Mineral", "sku": "SD-09", "price": 3000, "stock": 60, "minStock": 12, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S10
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Susu UHT", "sku": "SD-10", "price": 5500, "stock": 30, "minStock": 6, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### S11
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Roti Tawar", "sku": "SD-11", "price": 14000, "stock": 12, "minStock": 4, "categoryId": "{{seedCategory.response.body.id}}" }
+
+### 21
+GET {{baseUrl}}/products?lowStock=true&take=5
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 22
+GET {{baseUrl}}/categories
+Authorization: Bearer {{login.response.body.accessToken}}
